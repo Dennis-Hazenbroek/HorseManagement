@@ -20,8 +20,8 @@ FARRIER_REMINDER_DAYS = 7
 PASSWORD_HASH_ITERATIONS = 600_000
 MIN_PASSWORD_LENGTH = 12
 DEFAULT_USER_ROLES = {
-    "guest": "viewer",
-    "Dionys": "editor",
+    "viewer": "viewer",
+    "editor": "editor",
 }
 HORSE_PROFILE_FIELDS = (
     "Clipped",
