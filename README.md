@@ -1,6 +1,8 @@
 # HorseManagement
 A program to manage Horses
 
+Before using the WEB UI, the CLI needs to be ran once to create users and passwords. And it is used to add users 
+
 The Program has the option to send an email to you, when certain actions are due, like a reminder that a horse needs to see the farrier. 
 I use a cron  to have that run automatically 
 
