@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#193a7a">
+    <title>Horse Records | Your Yard</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Horse records">
+        <span class="brand-name">HORSE RECORDS</span>
+      </a>
+      <div class="header-caption">
+        <span class="header-kicker">HORSE MANAGEMENT</span>
+        <span class="header-description">A clear view of your horses</span>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <section class="login-card" id="login-screen" aria-labelledby="login-title">
+        <p class="eyebrow">SECURE SIGN IN</p>
+        <h1 id="login-title">Welcome back</h1>
+        <p class="intro">Sign in with your existing horse management account.</p>
+        <form id="login-form" class="login-form">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            maxlength="128"
+            required
+          >
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            maxlength="1024"
+            required
+          >
+          <button class="primary-button" type="submit">Sign in</button>
+          <p class="form-message" id="login-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="app-screen" hidden>
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">YOUR YARD</p>
+          <h1 id="page-title">Horse records</h1>
+          <p class="intro">Browse active horses and view your departure records.</p>
+        </div>
+        <div class="account-controls">
+          <span id="account-label" class="account-label"></span>
+          <button class="refresh-button" id="export-csv-button" type="button">
+            Export CSV
+          </button>
+          <button class="refresh-button" id="import-csv-button" type="button" hidden>
+            Import CSV
+          </button>
+          <input id="csv-file-input" type="file" accept=".csv,text/csv" hidden>
+          <button class="refresh-button" id="refresh-button" type="button">
+            Refresh records
+          </button>
+          <button class="quiet-button" id="logout-button" type="button">Sign out</button>
+        </div>
+      </section>
+
+      <section class="summary" aria-label="Horse totals">
+        <article class="summary-card">
+          <span class="summary-label">Active horses</span>
+          <strong id="active-count">—</strong>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Left horses</span>
+          <strong id="left-count">—</strong>
+        </article>
+      </section>
+
+      <div class="records-card">
+        <div class="tabs" role="tablist" aria-label="Horse records">
+          <button
+            class="tab is-active"
+            id="overview-tab"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="overview-panel"
+            tabindex="0"
+          >
+            All horses
+          </button>
+          <button
+            class="tab"
+            id="active-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="active-panel"
+            tabindex="-1"
+          >
+            Active horses
+          </button>
+          <button
+            class="tab"
+            id="left-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="left-panel"
+            tabindex="-1"
+          >
+            Left horses
+          </button>
+        </div>
+
+        <section
+          class="tab-panel"
+          id="overview-panel"
+          role="tabpanel"
+          aria-labelledby="overview-tab"
+        >
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">CURRENTLY IN YOUR CARE</p>
+              <h2>All available horses</h2>
+            </div>
+          </div>
+          <div id="overview-content" class="records-content">
+            <p class="empty-state">Loading horse records…</p>
+          </div>
+        </section>
+
+        <section
+          class="tab-panel"
+          id="active-panel"
+          role="tabpanel"
+          aria-labelledby="active-tab"
+          hidden
+        >
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">CURRENTLY IN YOUR CARE</p>
+              <h2>Active horses</h2>
+            </div>
+            <div class="editor-tools" id="editor-tools" hidden>
+              <button class="primary-button" id="add-horse-button" type="button">
+                Add horse
+              </button>
+              <button class="refresh-button" id="edit-horse-button" type="button">
+                Edit selected
+              </button>
+              <button class="quiet-button" id="leave-horse-button" type="button">
+                Record as left
+              </button>
+            </div>
+          </div>
+          <div id="active-content" class="records-content">
+            <p class="empty-state">Loading horse records…</p>
+          </div>
+          <form id="horse-form" class="horse-form" hidden>
+            <div class="form-heading">
+              <div>
+                <p class="eyebrow">EDITOR</p>
+                <h3 id="horse-form-title">Horse details</h3>
+              </div>
+              <button class="icon-button" id="cancel-horse-form" type="button" aria-label="Cancel editing">
+                ×
+              </button>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="horse-name">Horse name</label>
+                <input id="horse-name" name="Name" type="text" maxlength="120" required>
+              </div>
+              <div class="form-field">
+                <label for="horse-clipped">Clipped</label>
+                <select id="horse-clipped" name="Clipped" required>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="horse-farrier">Farrier due</label>
+                <div class="date-control">
+                  <input id="horse-farrier" name="Farrier" type="date">
+                  <label class="missing-date" for="horse-farrier-missing"><input id="horse-farrier-missing" type="checkbox"> Not filled in</label>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="horse-physio">Last physio</label>
+                <div class="date-control">
+                  <input id="horse-physio" name="Physio" type="date">
+                  <label class="missing-date" for="horse-physio-missing"><input id="horse-physio-missing" type="checkbox"> Not filled in</label>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="horse-chiropractor">Last chiropractor</label>
+                <div class="date-control">
+                  <input id="horse-chiropractor" name="Chiropractor" type="date">
+                  <label class="missing-date" for="horse-chiropractor-missing"><input id="horse-chiropractor-missing" type="checkbox"> Not filled in</label>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="horse-vaccinations">Vaccinations due</label>
+                <div class="date-control">
+                  <input id="horse-vaccinations" name="Vaccinations" type="date">
+                  <label class="missing-date" for="horse-vaccinations-missing"><input id="horse-vaccinations-missing" type="checkbox"> Not filled in</label>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="horse-dentist">Last dentist</label>
+                <div class="date-control">
+                  <input id="horse-dentist" name="Dentist" type="date">
+                  <label class="missing-date" for="horse-dentist-missing"><input id="horse-dentist-missing" type="checkbox"> Not filled in</label>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="horse-wormed">Last wormed</label>
+                <div class="date-control">
+                  <input id="horse-wormed" name="Wormed" type="date">
+                  <label class="missing-date" for="horse-wormed-missing"><input id="horse-wormed-missing" type="checkbox"> Not filled in</label>
+                </div>
+              </div>
+              <div class="form-field form-field-wide">
+                <label for="horse-notes">Vet notes</label>
+                <textarea id="horse-notes" name="Vet Notes" rows="4" maxlength="10000"></textarea>
+              </div>
+              <div class="form-field form-field-wide" id="return-reason-field" hidden>
+                <label for="return-reason">Reason for returning</label>
+                <textarea id="return-reason" name="reason" rows="2" maxlength="1000"></textarea>
+              </div>
+            </div>
+            <p class="form-message" id="horse-form-message" role="status" aria-live="polite"></p>
+            <div class="form-actions">
+              <button class="quiet-button" id="cancel-horse-form-footer" type="button">
+                Cancel
+              </button>
+              <button class="primary-button" id="save-horse-button" type="submit">
+                Save horse
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section
+          class="tab-panel"
+          id="left-panel"
+          role="tabpanel"
+          aria-labelledby="left-tab"
+          hidden
+        >
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">PREVIOUSLY IN YOUR CARE</p>
+              <h2>Left horses</h2>
+            </div>
+          </div>
+          <div id="left-content" class="records-content">
+            <p class="empty-state">Loading horse records…</p>
+          </div>
+        </section>
+      </div>
+
+      <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <dialog class="reason-dialog" id="leave-dialog">
+      <form id="leave-form">
+        <p class="eyebrow">HORSE STATUS</p>
+        <h2>Record horse as left</h2>
+        <p id="leave-horse-label" class="intro"></p>
+        <label for="leave-reason">Reason for leaving</label>
+        <textarea id="leave-reason" name="reason" rows="3" maxlength="1000"></textarea>
+        <p class="form-message" id="leave-message" role="status" aria-live="polite"></p>
+        <div class="form-actions">
+          <button class="quiet-button" id="cancel-leave" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Move to left horses</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="reason-dialog import-dialog" id="csv-import-dialog">
+      <form id="csv-import-form">
+        <p class="eyebrow">IMPORT HORSE RECORDS</p>
+        <h2>Confirm CSV import</h2>
+        <p id="csv-import-file-name" class="intro"></p>
+        <fieldset class="import-options">
+          <legend>Choose what to do with the imported records</legend>
+          <label class="import-option">
+            <input type="radio" name="import-mode" value="append" checked>
+            <span>
+              <strong>Add to existing records</strong>
+              <small>Keep existing horses and add the records in this file.</small>
+            </span>
+          </label>
+          <label class="import-option">
+            <input type="radio" name="import-mode" value="overwrite">
+            <span>
+              <strong>Overwrite all records</strong>
+              <small>Replace all active and departed horse records with this file.</small>
+            </span>
+          </label>
+        </fieldset>
+        <p class="import-warning">
+          Overwriting cannot be undone. Export a backup first if you may need the current records.
+        </p>
+        <p class="form-message" id="csv-import-message" role="status" aria-live="polite"></p>
+        <div class="form-actions">
+          <button class="quiet-button" id="cancel-csv-import" type="button">Cancel</button>
+          <button class="primary-button" id="confirm-csv-import" type="submit">
+            Confirm import
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="site-footer">
+      <span>Your Yard</span>
+      <span>Horse records</span>
+    </footer>
+  </body>
+</html>
